@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1366, height=768, initial-scale=1.0" />
-  <title>Top 11 Leaderboard</title>
+  <title>TPOT 26 VOTING!!!</title>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <!--Fonts-->
   <style>
@@ -266,7 +266,8 @@
     }
 
     .runner-name {
-      font-size: 22px;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 30px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -274,7 +275,9 @@
     }
 
     .runner-risk {
-      font-size: 15px;
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 16px;
+      font-stretch: 125%;
       font-weight: 700;
       color: #94a3b8;
       letter-spacing: 0.4px;
@@ -293,8 +296,9 @@
     }
 
     .runner-votes {
-      font-size: 44px;
-      font-weight: 800;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
       line-height: 1;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -308,6 +312,8 @@
     }
 
     .runner-bracket {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 75%;
       font-size: 16px;
       font-weight: 600;
       color: #cbd5e1;
@@ -315,6 +321,8 @@
 
     /* Horizontal Gap (#2 vs #3) */
     .h-gap-row {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 125%;
       height: 14px;
       display: flex;
       align-items: center;
@@ -323,6 +331,8 @@
     }
 
     .h-gap-pill {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 125%;
       font-size: 12px;
       font-weight: 700;
       color: #cbd5e1;
@@ -358,24 +368,24 @@
     }
 
     .img-first {
-      width: 192px;
-      height: 192px;
+      width: 210px;
+      height: 210px;
     }
 
     .img-runner {
-      width: 108px;
-      height: 108px;
+      width: 144px;
+      height: 144px;
     }
 
     .img-grid {
-      width: 48px;
-      height: 48px;
+      width: 72px;
+      height: 72px;
     }
 
     /* Lower Section: 2x4 Grid (#4 to #11) */
     .others-panel {
       flex: 1;
-      background: #10151e;
+      background: #10151ee0;
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
       padding: 8px 10px;
@@ -387,7 +397,7 @@
     }
 
     .grid-card {
-      background: #161d2a;
+      background: #161d2ae0;
       border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 9px;
       padding: 6px 9px;
@@ -414,21 +424,26 @@
     }
 
     .grid-rank {
-      font-size: 12px;
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 150%;
+      font-size: 14px;
       font-weight: 700;
       color: #94a3b8;
       flex-shrink: 0;
     }
 
     .grid-bracket {
-      font-size: 12px;
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 75%;
+      font-size: 14px;
       font-weight: 700;
       color: #cbd5e1;
       flex-shrink: 0;
     }
 
     .grid-name {
-      font-size: 16px;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 24px;
       font-weight: 700;
       color: #f8fafc;
       white-space: nowrap;
@@ -437,14 +452,17 @@
     }
 
     .grid-votes {
-      font-size: 17px;
-      font-weight: 800;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
       color: #e2e8f0;
       font-variant-numeric: tabular-nums;
     }
 
     /* Footer */
     .footer-bar {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 112.5%;
       height: 24px;
       display: flex;
       align-items: center;
@@ -502,7 +520,7 @@
 
     <!-- Footer -->
     <footer class="footer-bar" id="footer-bar">
-      TOTAL VOTES: 0 | (Other notes here)
+      TOTAL VOTES: 0 | (Notes loading...)
     </footer>
   </div>
 
@@ -514,8 +532,8 @@
     const FETCH_INTERVAL_SEC = 60;
     const MAX_CHART_POINTS = 60;
     const SUBPAGES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"];
-    const OTHER_NOTES = "(Other notes here)";
-    const DEADLINE_UNIX_MS = 1796421596000;
+    const OTHER_NOTES = "WE CANNOT COUNT VOTES FROM GOOGLE FORMS! | Credits to bc.zelo.dev!";
+    const DEADLINE_UNIX_MS = 1796075996000;
 
     const SLUG_TO_BRACKET = (slug) => `[${String(slug).toUpperCase()}]`;
 
