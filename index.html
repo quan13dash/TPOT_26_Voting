@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1366, height=768, initial-scale=1.0" />
+  <title>Top 11 Leaderboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <!--Fonts-->
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@1..144,-10..0,25..151,1..1000,0..100&display=swap');    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Regular.otf') format("opentype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Bold.otf') format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Black.ttf') format("truetype");
+      font-weight: 900;
+      font-style: normal;
+    }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 1366px;
+      height: 768px;
+      overflow: hidden;
+      background-image: url(https://i.ibb.co/gBmjQ0M/thanks-v-PNNHKo4.png);
+      background-size: cover;
+      background-position: center;
+      color: #f1f5f9;
+    }
+
+    .screen {
+      width: 1366px;
+      height: 768px;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Header */
+    .top-bar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .title-text {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      font-stretch: 125%;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+
+    .time-box {
+      text-align: right;
+      line-height: 1.15;
+    }
+
+    .time-left {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 21px;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-stretch: 125%;
+    }
+
+    .time-utc {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 13px;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-stretch: 112.5%-9un;
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    /* Upper Section: #1 + Gap + #2/#3 */
+    .upper-section {
+      height: 392px;
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    /* #1 Card */
+    .card-first {
+      width: 632px;
+      background: linear-gradient(180deg, #361721F0, #241721F0);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .first-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .first-left-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .least-label {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      color: #fb7185;
+      font-weight: 700;
+      font-stretch: 150%;
+    }
+
+    .first-name {
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 440px;
+    }
+
+    .bracket-tag {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .first-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .first-vote-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .first-votes {
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .votes-sub {
+      font-family: "Google Sans Flex", sans-serif;
+      font-size: 16px;
+      color: #94a3b8;
+      margin-top: 3px;
+      font-stretch: 150%;
+    }
+
+    /* Vertical Gap (#1 vs #2/#3) */
+    .v-gap-col {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 125%;
+      width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .v-gap-pill {
+      font-family: "Google Sans Flex", sans-serif;
+      font-stretch: 125%;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #1a2130;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 2px;
+      border-radius: 999px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Column (#2 & #3) */
+    .right-top-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .card-runner {
+      height: 185px;
+      background: #121721;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .runner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .runner-name {
+      font-size: 22px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .runner-risk {
+      font-size: 15px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .runner-middle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .runner-votes {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .runner-bottom {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .runner-bracket {
+      font-size: 16px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Horizontal Gap (#2 vs #3) */
+    .h-gap-row {
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .h-gap-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #1a2130;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1px 12px;
+      border-radius: 999px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chart Layer: Trên nền card (z-index: 1), dưới các element (z-index: 2) */
+    .bg-chart {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* Image rules: không viền, không tròn, không có box rectangle phía sau */
+    .item-img {
+      display: block;
+      object-fit: cover;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .img-first {
+      width: 192px;
+      height: 192px;
+    }
+
+    .img-runner {
+      width: 108px;
+      height: 108px;
+    }
+
+    .img-grid {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* Lower Section: 2x4 Grid (#4 to #11) */
+    .others-panel {
+      flex: 1;
+      background: #10151e;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 7px;
+      min-height: 0;
+    }
+
+    .grid-card {
+      background: #161d2a;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 9px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .grid-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .grid-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .grid-rank {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .grid-bracket {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .grid-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .grid-votes {
+      font-size: 17px;
+      font-weight: 800;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer-bar {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: #cbd5e1;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    #slot-2, #slot-3 {
+      background: linear-gradient(180deg, #2b1f2aF0, #121721F0);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="title-text" id="page-title">TPOT 26 YOUTUBE COMMENT VOTING!</div>
+      <div class="time-box">
+        <div class="time-left" id="time-left">Time left: --</div>
+        <div class="time-utc" id="time-utc">--/-- --:--:-- UTC</div>
+      </div>
+    </header>
+
+    <!-- Main Board -->
+    <main class="main-area">
+      <section class="upper-section">
+        <!-- #1 Least Votes -->
+        <article class="card-first" id="slot-1"></article>
+
+        <!-- Vertical Gap between #1 and #2/#3 -->
+        <div class="v-gap-col">
+          <span class="v-gap-pill" id="v-gap">0</span>
+        </div>
+
+        <!-- #2 and #3 -->
+        <div class="right-top-col">
+          <article class="card-runner" id="slot-2"></article>
+
+          <div class="h-gap-row">
+            <span class="h-gap-pill" id="h-gap">0</span>
+          </div>
+
+          <article class="card-runner" id="slot-3"></article>
+        </div>
+      </section>
+
+      <!-- 2x4 Grid for #4 to #11 -->
+      <section class="others-panel" id="others-grid"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bar" id="footer-bar">
+      TOTAL VOTES: 0 | (Other notes here)
+    </footer>
+  </div>
+
+  <script>
+    // =====================================================
+    // CẤU HÌNH CỦA BẠN
+    // =====================================================
+    const BASE_JSON_URL = "https://tpot26commentapi.quan13dash.workers.dev";
+    const FETCH_INTERVAL_SEC = 60;
+    const MAX_CHART_POINTS = 60;
+    const SUBPAGES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"];
+    const OTHER_NOTES = "(Other notes here)";
+    const DEADLINE_UNIX_MS = 1796421596000;
+
+    const SLUG_TO_BRACKET = (slug) => `[${String(slug).toUpperCase()}]`;
+
+    const voteHistory = {};
+    SUBPAGES.forEach((s) => {
+      voteHistory[s] = [];
+    });
+
+    const charts = {
+      1: null,
+      2: null,
+      3: null
+    };
+
+    function escapeHtml(val) {
+      return String(val ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function formatVotes(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function recordHistory(slug, votes) {
+      const arr = voteHistory[slug];
+      arr.push(Number(votes || 0));
+      if (arr.length > MAX_CHART_POINTS) {
+        arr.splice(0, arr.length - MAX_CHART_POINTS);
+      }
+      return arr;
+    }
+
+    function renderLineChart(slotRank, seriesData, strokeColor = "#38bdf8") {
+      const el = document.getElementById(`chart-slot-${slotRank}`);
+      if (!el) return;
+
+      if (charts[slotRank]) {
+        charts[slotRank].dispose();
+      }
+
+      const chart = echarts.init(el);
+      charts[slotRank] = chart;
+
+      chart.setOption({
+        animation: false,
+        grid: {
+          top: 6,
+          right: 4,
+          bottom: 4,
+          left: 4
+        },
+        xAxis: {
+          type: "category",
+          data: seriesData.map((_, i) => i + 1),
+          show: false,
+          boundaryGap: false
+        },
+        yAxis: {
+          type: "value",
+          show: false,
+          scale: true
+        },
+        series: [
+          {
+            type: "line",
+            data: seriesData,
+            showSymbol: false,
+            smooth: false,
+            lineStyle: {
+              width: 2.5,
+              color: strokeColor
+            }
+          }
+        ]
+      });
+    }
+
+    function renderBoard(items) {
+      const sorted = [...items].sort((a, b) => a.votes - b.votes);
+
+      const first = sorted[0];
+      const second = sorted[1];
+      const third = sorted[2];
+      const others = sorted.slice(3, 11);
+
+      sorted.forEach((it) => recordHistory(it.slug, it.votes));
+
+      if (first) {
+        document.getElementById("slot-1").innerHTML = `
+          <div class="bg-chart" id="chart-slot-1"></div>
+          <div class="first-header">
+            <div class="first-left-meta">
+              <div class="least-label">LEAST VOTES</div>
+              <div class="first-name">${escapeHtml(first.name)}</div>
+            </div>
+            <div class="bracket-tag">Bracket: ${escapeHtml(first.bracket)}</div>
+          </div>
+          <div class="first-body">
+            <img class="item-img img-first" src="${escapeHtml(first.image)}" alt="" />
+            <div class="first-vote-block">
+              <div class="first-votes">${formatVotes(first.votes)}</div>
+              <div class="votes-sub">Votes</div>
+            </div>
+          </div>
+        `;
+        renderLineChart(1, voteHistory[first.slug], "#fb7185");
+      }
+
+      if (second) {
+        document.getElementById("slot-2").innerHTML = `
+          <div class="bg-chart" id="chart-slot-2"></div>
+          <div class="runner-top">
+            <div class="runner-name">${escapeHtml(second.name)}</div>
+            <div class="runner-risk">#2 - AT RISK</div>
+          </div>
+          <div class="runner-middle">
+            <img class="item-img img-runner" src="${escapeHtml(second.image)}" alt="" />
+            <div class="runner-votes">${formatVotes(second.votes)}</div>
+          </div>
+          <div class="runner-bottom">
+            <span class="runner-bracket">Bracket: ${escapeHtml(second.bracket)}</span>
+          </div>
+        `;
+        renderLineChart(2, voteHistory[second.slug], "#38bdf8");
+      }
+
+      if (third) {
+        document.getElementById("slot-3").innerHTML = `
+          <div class="bg-chart" id="chart-slot-3"></div>
+          <div class="runner-top">
+            <div class="runner-name">${escapeHtml(third.name)}</div>
+            <div class="runner-risk">#3 - AT RISK</div>
+          </div>
+          <div class="runner-middle">
+            <img class="item-img img-runner" src="${escapeHtml(third.image)}" alt="" />
+            <div class="runner-votes">${formatVotes(third.votes)}</div>
+          </div>
+          <div class="runner-bottom">
+            <span class="runner-bracket">Bracket: ${escapeHtml(third.bracket)}</span>
+          </div>
+        `;
+        renderLineChart(3, voteHistory[third.slug], "#34d399");
+      }
+
+      if (first && second) {
+        document.getElementById("v-gap").textContent = Math.abs(second.votes - first.votes);
+      }
+
+      if (second && third) {
+        document.getElementById("h-gap").textContent = Math.abs(third.votes - second.votes);
+      }
+
+      document.getElementById("others-grid").innerHTML = others
+        .map((item, idx) => {
+          const rank = idx + 4;
+          return `
+            <div class="grid-card">
+              <img class="item-img img-grid" src="${escapeHtml(item.image)}" alt="" />
+              <div class="grid-info">
+                <div class="grid-top-line">
+                  <span class="grid-rank">#${rank}</span>
+                  <span class="grid-bracket">Bracket: ${escapeHtml(item.bracket)}</span>
+                </div>
+                <div class="grid-name">${escapeHtml(item.name)}</div>
+                <div class="grid-votes">${formatVotes(item.votes)}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const totalVotes = sorted.reduce((sum, item) => sum + Number(item.votes || 0), 0);
+      document.getElementById("footer-bar").textContent =
+        `TOTAL VOTES: ${formatVotes(totalVotes)} | ${OTHER_NOTES}`;
+    }
+
+    async function fetchAndUpdate() {
+      const cleanBase = BASE_JSON_URL.replace(/\/+$/, "");
+
+      try {
+        const requests = SUBPAGES.map(async (slug) => {
+          const res = await fetch(`${cleanBase}/${slug}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status} at /${slug}`);
+          const raw = await res.json();
+          const data = Array.isArray(raw) ? raw[0] : raw;
+
+          return {
+            slug,
+            bracket: SLUG_TO_BRACKET(slug),
+            name: data?.name ?? slug.toUpperCase(),
+            votes: Number(data?.votes ?? 0),
+            image: data?.image ?? ""
+          };
+        });
+
+        const results = await Promise.all(requests);
+        renderBoard(results);
+      } catch (err) {
+        console.error("Fetch error:", err);
+      }
+    }
+
+    function updateClocks() {
+      const nowMs = Date.now();
+      const nowDate = new Date(nowMs);
+      const pad = (n) => String(n).padStart(2, "0");
+
+      const mm = pad(nowDate.getUTCMonth() + 1);
+      const dd = pad(nowDate.getUTCDate());
+      const hh = pad(nowDate.getUTCHours());
+      const min = pad(nowDate.getUTCMinutes());
+      const ss = pad(nowDate.getUTCSeconds());
+      document.getElementById("time-utc").textContent = `${mm}/${dd} ${hh}:${min}:${ss} UTC`;
+
+      const diffSec = Math.max(0, Math.floor((DEADLINE_UNIX_MS - nowMs) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const remHours = pad(Math.floor((diffSec % 86400) / 3600));
+      const remMins = pad(Math.floor((diffSec % 3600) / 60));
+      const remSecs = pad(diffSec % 60);
+
+      document.getElementById("time-left").textContent =
+        `Time left: ${days}d ${remHours}:${remMins}:${remSecs}`;
+    }
+
+    fetchAndUpdate();
+    setInterval(fetchAndUpdate, FETCH_INTERVAL_SEC * 1000);
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  </script>
+</body>
+</html>
